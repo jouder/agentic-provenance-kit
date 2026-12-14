@@ -1,0 +1,20 @@
+version: "1.0"
+governance:
+  require_explicit_denominator: true
+  wilson_z: 1.96
+  max_silent_drop_pct: 0.0
+datasets:
+  synthetic_regulatory_feed:
+    path: "examples/synthetic_regulatory_feed/regulatory_events.parquet"
+    grain: "event_id"
+    primary_key: "event_id"
+    join_key: "entity_key"
+    provenance_columns:
+      observed: ["event_id", "entity_key", "entity_name", "jurisdiction", "filing_type", "source_uri", "retrieved_at"]
+      joined: ["ticker_symbol", "join_status"]
+      modeled: ["severity_score", "weighted_polarity", "diff_state"]
+    metrics:
+      adverse_event_rate:
+        numerator_expr: "SUM(CASE WHEN severity_score >= 0.70 THEN 1 ELSE 0 END)"
+        denominator_expr: "COUNT(*)"
+        provenance: "MODELED_ON_OBSERVED"
