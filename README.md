@@ -42,10 +42,10 @@ provenance-observatory --port 8090
 {
   "mcpServers": {
     "agentic-provenance": {
-      "command": "/home/jay/agentic-provenance-kit/.venv/bin/provenance-mcp",
+      "command": "/path/to/agentic-provenance-kit/.venv/bin/provenance-mcp",
       "args": [],
       "env": {
-        "PROVENANCE_DB_PATH": "/home/jay/agentic-provenance-kit/data/provenance.duckdb",
+        "PROVENANCE_DB_PATH": "/path/to/agentic-provenance-kit/data/provenance.duckdb",
         "PROVENANCE_STRICT_ANTI_JOIN": "true"
       }
     }
@@ -70,7 +70,7 @@ provenance-observatory --port 8090
 {
   "mcpServers": {
     "agentic-provenance": {
-      "command": "/home/jay/agentic-provenance-kit/.venv/bin/provenance-mcp",
+      "command": "/path/to/agentic-provenance-kit/.venv/bin/provenance-mcp",
       "args": []
     }
   }
