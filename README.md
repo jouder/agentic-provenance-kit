@@ -17,7 +17,7 @@ Built out of a production local-first refinery (`74` z-std Parquet lakes, `6.56M
 
 ### 1. Install
 ```bash
-git clone https://github.com/your-org/agentic-provenance-kit.git
+git clone https://github.com/jouder/agentic-provenance-kit.git
 cd agentic-provenance-kit
 python3 -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
@@ -83,7 +83,7 @@ provenance-observatory --port 8090
 
 | Capability | Tier 1: Open-Core Kit (MIT — Free) | Tier 2: Governed Blueprint & Observatory ($299–$499) |
 |---|---|---|
-| **Core Provenance Primitives** | `OBSERVED` / `JOINED` / `MODEDED  schema & decorators | Full multi-lake DuckDB + ZSTD Parquet partition architecture |
+| **Core Provenance Primitives** | `OBSERVED` / `JOINED` / `MODELED`  schema & decorators | Full multi-lake DuckDB + ZSTD Parquet partition architecture |
 | **Join & Denominator Audits** | Step 1.2 `LEFT ANTI JOIN` check + Wilson 95% CI calculator | Automated `S0` -> `S4_KILLED` falsification state machine & CI gates |
 | **MCP Tool Surface** | Core audit & Wilson bound tools (`provenance-mcp`) | Bi-directional Google Sheets / Webhook approval bridge & audit log |
 | **Temporal Change Detection** | SHA-256 payload diffing (`skip_unchanged`) | Scheduled systemd / cron passive sensor daemons + drift alerts |
