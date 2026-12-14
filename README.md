@@ -98,3 +98,8 @@ provenance-observatory --port 8090
 
 ## License
 MIT License — see `LICENSE` for details.
+
+---
+
+### Need the Full Track B Observatory & SHA-256 Diff Blueprint?
+Get the complete production FastAPI + Canvas Observatory UI, automated `S0 -> S4_KILLED` state machine, `systemd` sensor templates, and Google Sheets approval bridge in the **[Tier 2 Governed Blueprint & Observatory Pack](https://buy.polar.sh/polar_cl_884U9jVbtgbm9fBiGnwOGXtMWBVISjfqByaiS38lGzU)**.
