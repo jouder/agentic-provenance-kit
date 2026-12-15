@@ -7,8 +7,8 @@
 Built out of a production local-first refinery (`74` z-std Parquet lakes, `6.56M+` rows, `213` commits), this kit enforces four deterministic gates before any LLM or downstream buyer consumes an analytical claim:
 
 1. **Three-Tier Provenance Tagging (`OBSERVED` | `JOINED` | `MODELED`):** Every metric carries explicit lineage and denominator counts (`k/n`).
-2. **Step 1.2 `LEFT ANTI JOIN` Missing-Data Gate:** Explicitly surfaces `MISSING_CLASS` rows dropped during entity or spatial joins instead of silently shrinking the denominator.
-3. **Wilson 95% Confidence Intervals & Falsification Clocks:** Replaces raw percentages (`1/2 = 50%`) with Wilson score lower/upper bounds (`[0.0945, 0.9055]`) and enforces 48-hour empirical falsification windows (`S0` -> `S1_ARTIFACT_READY` / `S4_KILLED`).
+2. **Step 1.2 `LEFT ANTI JOIN` Missing-Data Gate:** Explicitly surfaces unlinked/missing rows dropped during entity or spatial joins instead of silently shrinking the denominator.
+3. **Wilson 95% Confidence Intervals & Falsification Clocks:** Replaces raw percentages (`1/2 = 50%`) with Wilson score lower/upper bounds (`[0.0945, 0.9055]`) and enforces 48-hour empirical falsification windows (unverified -> verified / rejected).
 4. **SHA-256 Temporal Diffing:** Hashes normalized payloads before invoking local or API inference, skipping redundant compute when source state has not changed.
 
 ---
@@ -81,18 +81,18 @@ provenance-observatory --port 8090
 
 ## Tier 1 vs. Tier 2: Architecture & Packaging
 
-| Capability | Tier 1: Open-Core Kit (MIT — Free) | Tier 2: Governed Blueprint & Observatory ($299–$499) |
+| Capability | Tier 1: Open-Core Kit (MIT — Free) | Tier 2: Governed Blueprint & Observatory (Low-Friction Check / Scoped Upgrade) |
 |---|---|---|
 | **Core Provenance Primitives** | `OBSERVED` / `JOINED` / `MODELED`  schema & decorators | Full multi-lake DuckDB + ZSTD Parquet partition architecture |
-| **Join & Denominator Audits** | Step 1.2 `LEFT ANTI JOIN` check + Wilson 95% CI calculator | Automated `S0` -> `S4_KILLED` falsification state machine & CI gates |
+| **Join & Denominator Audits** | Step 1.2 `LEFT ANTI JOIN` check + Wilson 95% CI calculator | Automated falsification state machine & CI gates |
 | **MCP Tool Surface** | Core audit & Wilson bound tools (`provenance-mcp`) | Bi-directional Google Sheets / Webhook approval bridge & audit log |
 | **Temporal Change Detection** | SHA-256 payload diffing (`skip_unchanged`) | Scheduled systemd / cron passive sensor daemons + drift alerts |
-| **Operator UI** | CLI / minimal JSON inspector (`provenance-observatory`) | Full Track B Canvas Observatory UI (`k/nk` & `MISSING_CLASS` slicers) |
+| **Operator UI** | CLI / minimal JSON inspector (`provenance-observatory`) | Full Track B Canvas Observatory UI (`k/n` & unlinked-record slicers) |
 
 ---
 
 ## Verification Benchmark (Production Baseline)
-- **Step 1.2 Anti-Join Gate:** Caught `5/50` z( `10.0%`) unmapped `MISSING_CLASS` rows prior to downstream aggregation.
+- **Step 1.2 Anti-Join Gate:** Caught `5/50` z( `10.0%`) unmapped unlinked/missing rows prior to downstream aggregation.
 - **Wilson 95% Guardrail:** Flagged `1/2` (`50.0%`, 95% CI `[0.0945, 0.9055]`) vs. `6/9` (`66.7%`, 95% CI `[0.3542, 0.8794]`) before capital or outreach allocation.
 - +*SHA-256 Temporal Diff:** Reduced duplicate LLM inference calls on unchanged DOM/filing snapshots.
 
